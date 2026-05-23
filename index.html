@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Mensual — Casa Florencia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F7F6F3; --surface: #FFFFFF; --border: rgba(0,0,0,0.09);
+    --text: #1A1916; --text2: #6B6A67; --text3: #A09F9C;
+    --green: #1F6B42; --blue: #1F3864; --radius: 14px; --radius-sm: 9px;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+
+  .header { background: var(--blue); padding: 20px 20px 16px; color: #fff; position: sticky; top: 0; z-index: 10; }
+  .header h1 { font-size: 17px; font-weight: 500; }
+  .header p { font-size: 12px; opacity: 0.65; margin-top: 2px; }
+
+  .container { max-width: 540px; margin: 0 auto; padding: 16px 14px; }
+
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .meta-grid .full { grid-column: 1 / -1; }
+
+  .flabel { font-size: 11px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+  select, input[type=text], input[type=tel], textarea {
+    width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 10px 12px; outline: none; -webkit-appearance: none; appearance: none;
+  }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A09F9C' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 30px; }
+  input:focus, select:focus, textarea:focus { border-color: #1F3864; background: #fff; }
+  textarea { resize: vertical; min-height: 68px; line-height: 1.5; }
+
+  .section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .section-hd { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .section-hd:active { background: #f5f4f0; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .section-hd-text { flex: 1; }
+  .section-name { font-size: 15px; font-weight: 500; }
+  .section-hint { font-size: 12px; color: var(--text3); margin-top: 1px; }
+  .chevron { font-size: 18px; color: var(--text3); transition: transform .2s; line-height: 1; }
+  .chevron.open { transform: rotate(180deg); }
+  .section-body { padding: 0 16px 16px; border-top: 1px solid var(--border); display: none; }
+  .section-body.open { display: block; }
+  .field-row { margin-top: 12px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+  .extras { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
+  .extra-item { background: var(--bg); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 8px; }
+  .extra-item .two-col { margin-top: 8px; }
+  .btn-del { background: none; border: none; color: var(--text3); font-size: 20px; line-height: 1; cursor: pointer; float: right; margin-top: -2px; padding: 0 2px; }
+  .btn-del:hover { color: #B83232; }
+  .btn-text { background: none; border: none; color: var(--blue); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; padding: 6px 0 0; display: flex; align-items: center; gap: 4px; }
+
+  .total-bar { background: var(--blue); color: #fff; border-radius: var(--radius); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .total-bar .label { font-size: 13px; opacity: .75; }
+  .total-bar .amount { font-size: 22px; font-weight: 500; letter-spacing: -.5px; }
+
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .btn-wa { display: flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: #fff; border: none; border-radius: var(--radius); padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; text-decoration: none; width: 100%; transition: background .15s; }
+  .btn-wa:active { background: #1DA851; }
+  .wa-icon { width: 24px; height: 24px; }
+  .btn-sec { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; width: 100%; transition: background .15s; }
+  .btn-sec:active { background: #f0efe9; }
+  .two-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 14px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; color: var(--text); display: none; }
+
+  .pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px; background: #E8F5ED; color: var(--green); margin-top: 6px; }
+  .pill.warn { background: #FEF3E2; color: #B85C00; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>&#127968; Informe mensual — Casa Florencia</h1>
+  <p>Completá y mandalo directo al contador por WhatsApp</p>
+</div>
+
+<div class="container">
+
+  <!-- META -->
+  <div style="margin-bottom:16px">
+    <div class="meta-grid">
+      <div>
+        <div class="flabel">Mes</div>
+        <select id="mes">
+          <option>Enero 2026</option><option>Febrero 2026</option><option>Marzo 2026</option>
+          <option>Abril 2026</option><option selected>Mayo 2026</option><option>Junio 2026</option>
+          <option>Julio 2026</option><option>Agosto 2026</option><option>Septiembre 2026</option>
+          <option>Octubre 2026</option><option>Noviembre 2026</option><option>Diciembre 2026</option>
+        </select>
+      </div>
+      <div>
+        <div class="flabel">Año</div>
+        <select id="anio">
+          <option selected>2026</option><option>2027</option>
+        </select>
+      </div>
+      <div class="full">
+        <div class="flabel">N° de WhatsApp del contador (con código de país)</div>
+        <input type="tel" id="waNum" placeholder="+54 9 11 1234 5678" />
+        <div style="font-size:11px;color:var(--text3);margin-top:4px">Ej: +5491112345678 — sin espacios ni guiones</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORÍAS -->
+  <div id="catContainer"></div>
+
+  <!-- GASTOS EXTRA -->
+  <div class="extras">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div>
+        <div style="font-size:15px;font-weight:500">Gastos extra del mes</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:1px">Imprevistos, aclaraciones, pagos únicos</div>
+      </div>
+    </div>
+    <div id="extrasContainer" style="margin-top:10px"></div>
+    <button class="btn-text" onclick="addExtra()">＋ Agregar gasto extra</button>
+  </div>
+
+  <!-- TOTAL -->
+  <div class="total-bar">
+    <div class="label">Total del mes</div>
+    <div class="amount" id="totalDisp">$0</div>
+  </div>
+
+  <!-- ACCIONES -->
+  <div class="actions">
+    <a id="waBtn" href="#" class="btn-wa" onclick="return sendWA()">
+      <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar al contador por WhatsApp
+    </a>
+    <div class="two-btns">
+      <button class="btn-sec" onclick="verPreview()">&#128065; Ver resumen</button>
+      <button class="btn-sec" onclick="copiar()">&#128203; Copiar texto</button>
+    </div>
+  </div>
+
+  <div class="preview" id="preview"></div>
+
+</div>
+
+<script>
+const CATS = [
+  { id:'comida',   color:'#378ADD', name:'Comida',     sub:'Mercadería, carnicería, verdulería',  presup:2210000 },
+  { id:'psiq',     color:'#D4537E', name:'Psiquiatra', sub:'Honorarios y consultas',              presup:0 },
+  { id:'ivess',    color:'#1D9E75', name:'IVESS',      sub:'Cuota mensual de salud',              presup:0 },
+  { id:'jardin',   color:'#639922', name:'Jardinero',  sub:'Jardín y mantenimiento',              presup:0 },
+  { id:'expensas', color:'#888780', name:'Expensas',   sub:'Ordinarias y extraordinarias',        presup:0 },
+];
+
+function fmt(n) {
+  const v = Math.round(parseFloat(n) || 0);
+  return '$' + v.toLocaleString('es-AR');
+}
+
+function buildCats() {
+  const c = document.getElementById('catContainer');
+  CATS.forEach(cat => {
+    c.innerHTML += `
+    <div class="section" id="sec_${cat.id}">
+      <div class="section-hd" onclick="toggle('${cat.id}')">
+        <div class="dot" style="background:${cat.color}"></div>
+        <div class="section-hd-text">
+          <div class="section-name">${cat.name}</div>
+          <div class="section-hint" id="hint_${cat.id}">${cat.sub}</div>
+        </div>
+        <span class="chevron" id="chev_${cat.id}">&#8964;</span>
+      </div>
+      <div class="section-body" id="body_${cat.id}">
+        <div class="two-col">
+          <div>
+            <div class="flabel">Monto pagado ($)</div>
+            <input type="number" min="0" id="m_${cat.id}" placeholder="0" oninput="onChange('${cat.id}')" />
+          </div>
+          <div>
+            <div class="flabel">Estado</div>
+            <select id="st_${cat.id}" onchange="onChange('${cat.id}')">
+              <option value="✅ Pagado">Pagado</option>
+              <option value="⏳ Pendiente">Pendiente</option>
+              <option value="🔸 Pago parcial">Pago parcial</option>
+              <option value="— No aplica">No aplica</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="flabel">Descripción / aclaración para el contador</div>
+          <textarea id="d_${cat.id}" placeholder="Fechas, cuotas, proveedor, cualquier detalle..." oninput="onChange('${cat.id}')"></textarea>
+        </div>
+      </div>
+    </div>`;
+  });
+}
+
+function toggle(id) {
+  const body = document.getElementById('body_' + id);
+  const chev = document.getElementById('chev_' + id);
+  const open = !body.classList.contains('open');
+  body.classList.toggle('open', open);
+  chev.classList.toggle('open', open);
+}
+
+function onChange(id) {
+  updateTotal();
+  const m = document.getElementById('m_' + id)?.value;
+  const st = document.getElementById('st_' + id)?.value || '';
+  const cat = CATS.find(c => c.id === id);
+  let hint = cat.sub;
+  if (m) hint = fmt(m) + ' · ' + st.replace(/[^\w\s]/gi, '').trim();
+  document.getElementById('hint_' + id).textContent = hint;
+}
+
+let exCount = 0;
+function addExtra() {
+  const id = exCount++;
+  const c = document.getElementById('extrasContainer');
+  const div = document.createElement('div');
+  div.className = 'extra-item';
+  div.id = 'ex_' + id;
+  div.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:13px;font-weight:500;color:var(--text2)">Gasto extra ${id + 1}</div>
+      <button class="btn-del" onclick="rmExtra(${id})">×</button>
+    </div>
+    <div class="two-col">
+      <div><div class="flabel">Descripción</div><input type="text" id="exd_${id}" placeholder="ej: gasista" /></div>
+      <div><div class="flabel">Monto ($)</div><input type="number" min="0" id="exm_${id}" placeholder="0" oninput="updateTotal()" /></div>
+    </div>
+    <div class="field-row"><div class="flabel">Aclaración</div><textarea id="exa_${id}" placeholder="Detallá para el contador..." style="min-height:50px"></textarea></div>
+  `;
+  c.appendChild(div);
+}
+
+function rmExtra(id) {
+  const el = document.getElementById('ex_' + id);
+  if (el) el.remove();
+  updateTotal();
+}
+
+function updateTotal() {
+  let t = 0;
+  CATS.forEach(c => { t += parseFloat(document.getElementById('m_' + c.id)?.value) || 0; });
+  document.querySelectorAll('[id^="exm_"]').forEach(el => { t += parseFloat(el.value) || 0; });
+  document.getElementById('totalDisp').textContent = fmt(t);
+}
+
+function buildMsg() {
+  const mes = document.getElementById('mes').value;
+  const fecha = new Date().toLocaleDateString('es-AR');
+  let msg = `🏠 *INFORME MENSUAL — CASA FLORENCIA*\n`;
+  msg += `📅 *${mes}*   |   Enviado: ${fecha}\n`;
+  msg += `${'─'.repeat(34)}\n\n`;
+
+  CATS.forEach(cat => {
+    const m = parseFloat(document.getElementById('m_' + cat.id)?.value) || 0;
+    const st = document.getElementById('st_' + cat.id)?.value || '✅ Pagado';
+    const d = document.getElementById('d_' + cat.id)?.value || '';
+    msg += `*${cat.name.toUpperCase()}*\n`;
+    msg += `  Monto: ${fmt(m)}   ${st}\n`;
+    if (d.trim()) msg += `  Detalle: ${d.trim()}\n`;
+    msg += '\n';
+  });
+
+  const extras = [];
+  document.querySelectorAll('[id^="exd_"]').forEach(el => {
+    const id = el.id.replace('exd_', '');
+    const desc = el.value.trim();
+    const monto = parseFloat(document.getElementById('exm_' + id)?.value) || 0;
+    const acl = document.getElementById('exa_' + id)?.value.trim() || '';
+    if (desc || monto) extras.push({ desc, monto, acl });
+  });
+
+  if (extras.length) {
+    msg += `*GASTOS EXTRA*\n`;
+    extras.forEach(e => {
+      msg += `  • ${e.desc || '—'}: ${fmt(e.monto)}\n`;
+      if (e.acl) msg += `    ${e.acl}\n`;
+    });
+    msg += '\n';
+  }
+
+  msg += `${'─'.repeat(34)}\n`;
+  msg += `💰 *TOTAL DEL MES: ${document.getElementById('totalDisp').textContent}*\n`;
+  msg += `\n_Adjuntá las facturas desde la carpeta de Drive_\n`;
+  msg += `🗂 drive.google.com/drive/folders/1_d4mTJQEcp4olv92PbgeaJLYcg9RnHRY`;
+  return msg;
+}
+
+function sendWA() {
+  const num = document.getElementById('waNum').value.replace(/[\s\-\(\)]/g, '');
+  if (!num) {
+    alert('Primero ingresá el número de WhatsApp del contador (con código de país, ej: +5491112345678)');
+    return false;
+  }
+  const msg = buildMsg();
+  const url = 'https://wa.me/' + num.replace('+', '') + '?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+  return false;
+}
+
+function verPreview() {
+  const p = document.getElementById('preview');
+  p.textContent = buildMsg();
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function copiar() {
+  const txt = buildMsg();
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.querySelector('.two-btns .btn-sec:last-child');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ ¡Copiado!';
+    setTimeout(() => btn.innerHTML = orig, 2000);
+  });
+}
+
+buildCats();
+</script>
+</body>
+</html>
