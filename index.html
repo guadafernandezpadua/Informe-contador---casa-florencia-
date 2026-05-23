@@ -4,321 +4,919 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Informe Mensual — Casa Florencia</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #F7F6F3; --surface: #FFFFFF; --border: rgba(0,0,0,0.09);
-    --text: #1A1916; --text2: #6B6A67; --text3: #A09F9C;
-    --green: #1F6B42; --blue: #1F3864; --radius: 14px; --radius-sm: 9px;
-  }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F4F4F6;
+  --surface: #FFFFFF;
+  --surface2: #F9F9FB;
+  --border: #E5E5EA;
+  --border2: #D1D1D6;
+  --text: #1C1C1E;
+  --text2: #636366;
+  --text3: #AEAEB2;
+  --blue: #0A2463;
+  --blue2: #1A3A8F;
+  --blue-light: #EEF2FF;
+  --green: #1A7F4B;
+  --green-light: #EDFAF3;
+  --amber: #92400E;
+  --amber-light: #FFFBEB;
+  --red: #9B1C1C;
+  --red-light: #FEF2F2;
+  --accent: #2563EB;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+}
 
-  .header { background: var(--blue); padding: 20px 20px 16px; color: #fff; position: sticky; top: 0; z-index: 10; }
-  .header h1 { font-size: 17px; font-weight: 500; }
-  .header p { font-size: 12px; opacity: 0.65; margin-top: 2px; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 60px;
+  -webkit-font-smoothing: antialiased;
+}
 
-  .container { max-width: 540px; margin: 0 auto; padding: 16px 14px; }
+/* HEADER */
+.header {
+  background: var(--blue);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.header-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.2px;
+}
+.header p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 1px;
+}
+.header-mes {
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
 
-  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  .meta-grid .full { grid-column: 1 / -1; }
+/* CONTAINER */
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
 
-  .flabel { font-size: 11px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
-  select, input[type=text], input[type=tel], textarea {
-    width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
-    padding: 10px 12px; outline: none; -webkit-appearance: none; appearance: none;
-  }
-  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A09F9C' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 30px; }
-  input:focus, select:focus, textarea:focus { border-color: #1F3864; background: #fff; }
-  textarea { resize: vertical; min-height: 68px; line-height: 1.5; }
+/* META BAR */
+.meta-bar {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.meta-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 5px;
+}
+select, input[type=text], input[type=tel], input[type=number], textarea {
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 8px 10px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23AEAEB2' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  padding-right: 28px;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  background: #fff;
+}
+textarea { resize: vertical; min-height: 52px; line-height: 1.5; }
 
-  .section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
-  .section-hd { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
-  .section-hd:active { background: #f5f4f0; }
-  .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
-  .section-hd-text { flex: 1; }
-  .section-name { font-size: 15px; font-weight: 500; }
-  .section-hint { font-size: 12px; color: var(--text3); margin-top: 1px; }
-  .chevron { font-size: 18px; color: var(--text3); transition: transform .2s; line-height: 1; }
-  .chevron.open { transform: rotate(180deg); }
-  .section-body { padding: 0 16px 16px; border-top: 1px solid var(--border); display: none; }
-  .section-body.open { display: block; }
-  .field-row { margin-top: 12px; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+/* SECTION TITLE */
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 2px;
+}
 
-  .extras { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
-  .extra-item { background: var(--bg); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 8px; }
-  .extra-item .two-col { margin-top: 8px; }
-  .btn-del { background: none; border: none; color: var(--text3); font-size: 20px; line-height: 1; cursor: pointer; float: right; margin-top: -2px; padding: 0 2px; }
-  .btn-del:hover { color: #B83232; }
-  .btn-text { background: none; border: none; color: var(--blue); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; padding: 6px 0 0; display: flex; align-items: center; gap: 4px; }
+/* FACTURAS CARDS */
+.facturas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.fact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.fact-card:hover { box-shadow: var(--shadow-md); }
+.fact-card.has-file { border-color: #86EFAC; background: #F0FDF4; }
+.fact-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.fact-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.fact-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+.fact-sub {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+.fact-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fact-fields label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 3px;
+}
+.btn-upload {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px;
+  border: 1.5px dashed var(--border2);
+  border-radius: var(--radius-xs);
+  background: var(--surface2);
+  color: var(--text2);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-upload:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--blue-light);
+}
+.fact-card.has-file .btn-upload {
+  border-color: #4ADE80;
+  color: var(--green);
+  background: #F0FDF4;
+}
+.file-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 500;
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: var(--green-light);
+  border-radius: var(--radius-xs);
+}
+.file-badge .del {
+  margin-left: auto;
+  cursor: pointer;
+  color: var(--text3);
+  font-size: 14px;
+  line-height: 1;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.file-badge .del:hover { color: var(--red); }
+.estado-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
 
-  .total-bar { background: var(--blue); color: #fff; border-radius: var(--radius); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .total-bar .label { font-size: 13px; opacity: .75; }
-  .total-bar .amount { font-size: 22px; font-weight: 500; letter-spacing: -.5px; }
+/* EXTRAS TABLE */
+.extras-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.extras-header {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 80px 36px;
+  gap: 8px;
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.extras-header span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.extra-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 80px 36px;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: var(--radius-xs);
+  transition: background 0.1s;
+}
+.extra-row:hover { background: var(--surface2); }
+.extra-row select {
+  font-size: 12px;
+  padding: 7px 8px;
+}
+.extra-row input {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.btn-del-row {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.15s;
+}
+.btn-del-row:hover { background: var(--red-light); border-color: #FCA5A5; color: var(--red); }
+.btn-add-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--blue-light);
+  color: var(--accent);
+  border: 1px solid #BFDBFE;
+  border-radius: var(--radius-xs);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-add-row:hover { background: #DBEAFE; }
 
-  .actions { display: flex; flex-direction: column; gap: 10px; }
-  .btn-wa { display: flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: #fff; border: none; border-radius: var(--radius); padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; text-decoration: none; width: 100%; transition: background .15s; }
-  .btn-wa:active { background: #1DA851; }
-  .wa-icon { width: 24px; height: 24px; }
-  .btn-sec { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; width: 100%; transition: background .15s; }
-  .btn-sec:active { background: #f0efe9; }
-  .two-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* TOTALES */
+.totales-card {
+  background: var(--blue);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+}
+.total-item { text-align: center; }
+.total-item label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 6px;
+}
+.total-item .amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.total-item.main .amount {
+  font-size: 26px;
+  color: #fff;
+}
+.total-divider {
+  width: 1px;
+  background: rgba(255,255,255,0.15);
+  align-self: stretch;
+}
 
-  .preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 14px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; color: var(--text); display: none; }
+/* ACTIONS */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.btn-pdf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: -0.2px;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: var(--shadow-md);
+}
+.btn-pdf:hover { background: var(--blue2); }
+.btn-pdf:active { transform: scale(0.99); }
+.btn-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #16A34A;
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  box-shadow: var(--shadow);
+}
+.btn-wa:hover { background: #15803D; }
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn-sec {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  box-shadow: var(--shadow);
+}
+.btn-sec:hover { background: var(--surface2); }
 
-  .pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px; background: #E8F5ED; color: var(--green); margin-top: 6px; }
-  .pill.warn { background: #FEF3E2; color: #B85C00; }
+/* NOTA */
+.nota-card {
+  background: var(--amber-light);
+  border: 1px solid #FDE68A;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--amber);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .facturas-grid { grid-template-columns: 1fr; }
+  .meta-bar { grid-template-columns: 1fr 1fr; }
+  .totales-card { grid-template-columns: 1fr; gap: 8px; }
+  .total-divider { display: none; }
+  .extras-header, .extra-row { grid-template-columns: 1fr 1fr 90px 36px; }
+  .extras-header span:nth-child(2), .extra-row > *:nth-child(2) { display: none; }
+  .btn-row { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <h1>&#127968; Informe mensual — Casa Florencia</h1>
-  <p>Completá y mandalo directo al contador por WhatsApp</p>
+  <div class="header-inner">
+    <div class="header-logo">
+      <div class="header-icon">🏠</div>
+      <div>
+        <h1>Casa Florencia</h1>
+        <p>Informe mensual para el contador</p>
+      </div>
+    </div>
+    <span class="header-mes" id="headerMes">Mayo 2026</span>
+  </div>
 </div>
 
 <div class="container">
 
   <!-- META -->
-  <div style="margin-bottom:16px">
-    <div class="meta-grid">
-      <div>
-        <div class="flabel">Mes</div>
-        <select id="mes">
-          <option>Enero 2026</option><option>Febrero 2026</option><option>Marzo 2026</option>
-          <option>Abril 2026</option><option selected>Mayo 2026</option><option>Junio 2026</option>
-          <option>Julio 2026</option><option>Agosto 2026</option><option>Septiembre 2026</option>
-          <option>Octubre 2026</option><option>Noviembre 2026</option><option>Diciembre 2026</option>
-        </select>
-      </div>
-      <div>
-        <div class="flabel">Año</div>
-        <select id="anio">
-          <option selected>2026</option><option>2027</option>
-        </select>
-      </div>
-      <div class="full">
-        <div class="flabel">N° de WhatsApp del contador (con código de país)</div>
-        <input type="tel" id="waNum" placeholder="+54 9 11 1234 5678" />
-        <div style="font-size:11px;color:var(--text3);margin-top:4px">Ej: +5491112345678 — sin espacios ni guiones</div>
-      </div>
+  <div class="meta-bar">
+    <div class="meta-field">
+      <label>Mes</label>
+      <select id="mes" onchange="onMesChange()">
+        <option>Enero 2026</option><option>Febrero 2026</option><option>Marzo 2026</option>
+        <option>Abril 2026</option><option selected>Mayo 2026</option><option>Junio 2026</option>
+        <option>Julio 2026</option><option>Agosto 2026</option><option>Septiembre 2026</option>
+        <option>Octubre 2026</option><option>Noviembre 2026</option><option>Diciembre 2026</option>
+        <option>Enero 2027</option><option>Febrero 2027</option><option>Marzo 2027</option>
+        <option>Abril 2027</option><option>Mayo 2027</option><option>Junio 2027</option>
+      </select>
+    </div>
+    <div class="meta-field">
+      <label>Contador</label>
+      <input type="text" id="contador" placeholder="Nombre del contador" />
+    </div>
+    <div class="meta-field">
+      <label>WhatsApp (con +54)</label>
+      <input type="tel" id="waNum" placeholder="+5491112345678" />
     </div>
   </div>
 
-  <!-- CATEGORÍAS -->
-  <div id="catContainer"></div>
+  <!-- FACTURAS -->
+  <div class="section-title">Comprobantes y facturas</div>
 
-  <!-- GASTOS EXTRA -->
-  <div class="extras">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <div>
-        <div style="font-size:15px;font-weight:500">Gastos extra del mes</div>
-        <div style="font-size:12px;color:var(--text3);margin-top:1px">Imprevistos, aclaraciones, pagos únicos</div>
-      </div>
+  <div class="facturas-grid" id="facturasGrid"></div>
+
+  <!-- EXTRAS -->
+  <div class="section-title">Gastos extra del mes</div>
+
+  <div class="extras-card">
+    <div class="extras-header">
+      <span>Descripción</span>
+      <span>Detalle / Proveedor</span>
+      <span>Categoría</span>
+      <span style="text-align:right">Monto</span>
+      <span></span>
     </div>
-    <div id="extrasContainer" style="margin-top:10px"></div>
-    <button class="btn-text" onclick="addExtra()">＋ Agregar gasto extra</button>
+    <div id="extrasBody"></div>
+    <button class="btn-add-row" onclick="addExtra()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Agregar gasto extra
+    </button>
   </div>
 
-  <!-- TOTAL -->
-  <div class="total-bar">
-    <div class="label">Total del mes</div>
-    <div class="amount" id="totalDisp">$0</div>
+  <!-- TOTALES -->
+  <div class="totales-card">
+    <div class="total-item">
+      <label>Facturas</label>
+      <div class="amount" id="totFacturas">$0</div>
+    </div>
+    <div class="total-divider"></div>
+    <div class="total-item main">
+      <label>Total del mes</label>
+      <div class="amount" id="totGeneral">$0</div>
+    </div>
+    <div class="total-divider"></div>
+    <div class="total-item">
+      <label>Gastos extra</label>
+      <div class="amount" id="totExtras">$0</div>
+    </div>
+  </div>
+
+  <!-- NOTA -->
+  <div class="nota-card">
+    <span style="font-size:16px">⚠️</span>
+    <span>Los archivos adjuntos se mencionan en el informe pero se envían por separado desde tu carpeta de Drive:
+    <a href="https://drive.google.com/drive/folders/1_d4mTJQEcp4olv92PbgeaJLYcg9RnHRY" target="_blank" style="color:var(--amber);font-weight:600"> ver carpeta</a></span>
   </div>
 
   <!-- ACCIONES -->
   <div class="actions">
-    <a id="waBtn" href="#" class="btn-wa" onclick="return sendWA()">
-      <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      Enviar al contador por WhatsApp
-    </a>
-    <div class="two-btns">
-      <button class="btn-sec" onclick="verPreview()">&#128065; Ver resumen</button>
-      <button class="btn-sec" onclick="copiar()">&#128203; Copiar texto</button>
+    <button class="btn-pdf" onclick="generarPDF()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Generar y descargar PDF
+    </button>
+    <div class="btn-row">
+      <button class="btn-wa" onclick="enviarWA()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar por WhatsApp
+      </button>
+      <button class="btn-sec" onclick="copiarTexto()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copiar texto
+      </button>
     </div>
   </div>
-
-  <div class="preview" id="preview"></div>
 
 </div>
 
 <script>
-const CATS = [
-  { id:'comida',   color:'#378ADD', name:'Comida',     sub:'Mercadería, carnicería, verdulería',  presup:2210000 },
-  { id:'psiq',     color:'#D4537E', name:'Psiquiatra', sub:'Honorarios y consultas',              presup:0 },
-  { id:'ivess',    color:'#1D9E75', name:'IVESS',      sub:'Cuota mensual de salud',              presup:0 },
-  { id:'jardin',   color:'#639922', name:'Jardinero',  sub:'Jardín y mantenimiento',              presup:0 },
-  { id:'expensas', color:'#888780', name:'Expensas',   sub:'Ordinarias y extraordinarias',        presup:0 },
+const FACTS = [
+  { id:'psiq',     icon:'🧠', name:'Psiquiatra',  sub:'Honorarios profesionales', color:'#EDE9FE', iconBg:'#7C3AED' },
+  { id:'ivess',    icon:'💧', name:'IVESS / Agua', sub:'Servicio de salud / agua',  color:'#E0F2FE', iconBg:'#0284C7' },
+  { id:'jardin',   icon:'🌿', name:'Jardinero',    sub:'Mantenimiento de jardín',   color:'#DCFCE7', iconBg:'#16A34A' },
+  { id:'expensas', icon:'🏢', name:'Expensas',     sub:'Ordinarias y extraordinarias', color:'#F3F4F6', iconBg:'#4B5563' },
 ];
 
+const archivos = {};
+FACTS.forEach(f => archivos[f.id] = []);
+
 function fmt(n) {
-  const v = Math.round(parseFloat(n) || 0);
-  return '$' + v.toLocaleString('es-AR');
+  return '$' + Math.round(parseFloat(n) || 0).toLocaleString('es-AR');
 }
 
-function buildCats() {
-  const c = document.getElementById('catContainer');
-  CATS.forEach(cat => {
-    c.innerHTML += `
-    <div class="section" id="sec_${cat.id}">
-      <div class="section-hd" onclick="toggle('${cat.id}')">
-        <div class="dot" style="background:${cat.color}"></div>
-        <div class="section-hd-text">
-          <div class="section-name">${cat.name}</div>
-          <div class="section-hint" id="hint_${cat.id}">${cat.sub}</div>
+function buildFacturas() {
+  const g = document.getElementById('facturasGrid');
+  FACTS.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'fact-card';
+    card.id = 'card_' + f.id;
+    card.innerHTML = `
+      <div class="fact-card-head">
+        <div class="fact-icon" style="background:${f.color}">
+          <span style="font-size:18px">${f.icon}</span>
         </div>
-        <span class="chevron" id="chev_${cat.id}">&#8964;</span>
-      </div>
-      <div class="section-body" id="body_${cat.id}">
-        <div class="two-col">
-          <div>
-            <div class="flabel">Monto pagado ($)</div>
-            <input type="number" min="0" id="m_${cat.id}" placeholder="0" oninput="onChange('${cat.id}')" />
-          </div>
-          <div>
-            <div class="flabel">Estado</div>
-            <select id="st_${cat.id}" onchange="onChange('${cat.id}')">
-              <option value="✅ Pagado">Pagado</option>
-              <option value="⏳ Pendiente">Pendiente</option>
-              <option value="🔸 Pago parcial">Pago parcial</option>
-              <option value="— No aplica">No aplica</option>
-            </select>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="flabel">Descripción / aclaración para el contador</div>
-          <textarea id="d_${cat.id}" placeholder="Fechas, cuotas, proveedor, cualquier detalle..." oninput="onChange('${cat.id}')"></textarea>
+        <div>
+          <div class="fact-name">${f.name}</div>
+          <div class="fact-sub">${f.sub}</div>
         </div>
       </div>
-    </div>`;
+      <div class="fact-fields">
+        <div>
+          <label>Monto pagado</label>
+          <input type="number" min="0" id="m_${f.id}" placeholder="$0" oninput="updateTotales()" />
+        </div>
+        <div>
+          <label>Estado</label>
+          <select id="st_${f.id}">
+            <option value="✅ Pagado">✅ Pagado</option>
+            <option value="⏳ Pendiente">⏳ Pendiente</option>
+            <option value="🔸 Parcial">🔸 Pago parcial</option>
+            <option value="— No aplica">— No aplica este mes</option>
+          </select>
+        </div>
+        <div>
+          <label>Observación</label>
+          <textarea id="obs_${f.id}" placeholder="Aclaración para el contador..." style="min-height:44px"></textarea>
+        </div>
+      </div>
+      <button class="btn-upload" onclick="triggerFile('${f.id}')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Adjuntar comprobante
+      </button>
+      <input type="file" id="fi_${f.id}" style="display:none" multiple accept="image/*,.pdf" onchange="onFile('${f.id}',this)" />
+      <div id="fl_${f.id}" style="margin-top:6px"></div>
+    `;
+    g.appendChild(card);
   });
 }
 
-function toggle(id) {
-  const body = document.getElementById('body_' + id);
-  const chev = document.getElementById('chev_' + id);
-  const open = !body.classList.contains('open');
-  body.classList.toggle('open', open);
-  chev.classList.toggle('open', open);
+function triggerFile(id) { document.getElementById('fi_' + id).click(); }
+
+function onFile(id, inp) {
+  Array.from(inp.files).forEach(f => archivos[id].push(f.name));
+  renderFiles(id);
+  inp.value = '';
 }
 
-function onChange(id) {
-  updateTotal();
-  const m = document.getElementById('m_' + id)?.value;
-  const st = document.getElementById('st_' + id)?.value || '';
-  const cat = CATS.find(c => c.id === id);
-  let hint = cat.sub;
-  if (m) hint = fmt(m) + ' · ' + st.replace(/[^\w\s]/gi, '').trim();
-  document.getElementById('hint_' + id).textContent = hint;
+function renderFiles(id) {
+  const list = document.getElementById('fl_' + id);
+  const card = document.getElementById('card_' + id);
+  card.classList.toggle('has-file', archivos[id].length > 0);
+  const btn = card.querySelector('.btn-upload');
+  if (archivos[id].length > 0) {
+    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ${archivos[id].length} archivo${archivos[id].length > 1 ? 's' : ''} adjunto${archivos[id].length > 1 ? 's' : ''} · Agregar más`;
+  } else {
+    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Adjuntar comprobante`;
+  }
+  list.innerHTML = archivos[id].map((n, i) => `
+    <div class="file-badge">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      ${n}
+      <button class="del" onclick="rmFile('${id}',${i})">×</button>
+    </div>`).join('');
 }
 
-let exCount = 0;
+function rmFile(id, i) { archivos[id].splice(i, 1); renderFiles(id); }
+
+let ec = 0;
+const CATS_EXTRA = ['Comida','Psiquiatra','IVESS','Jardinero','Expensas','Otro'];
+
 function addExtra() {
-  const id = exCount++;
-  const c = document.getElementById('extrasContainer');
-  const div = document.createElement('div');
-  div.className = 'extra-item';
-  div.id = 'ex_' + id;
-  div.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div style="font-size:13px;font-weight:500;color:var(--text2)">Gasto extra ${id + 1}</div>
-      <button class="btn-del" onclick="rmExtra(${id})">×</button>
-    </div>
-    <div class="two-col">
-      <div><div class="flabel">Descripción</div><input type="text" id="exd_${id}" placeholder="ej: gasista" /></div>
-      <div><div class="flabel">Monto ($)</div><input type="number" min="0" id="exm_${id}" placeholder="0" oninput="updateTotal()" /></div>
-    </div>
-    <div class="field-row"><div class="flabel">Aclaración</div><textarea id="exa_${id}" placeholder="Detallá para el contador..." style="min-height:50px"></textarea></div>
+  const id = ec++;
+  const body = document.getElementById('extrasBody');
+  const row = document.createElement('div');
+  row.className = 'extra-row';
+  row.id = 'exrow_' + id;
+  row.innerHTML = `
+    <input type="text" id="exd_${id}" placeholder="ej: reparación, gasista..." />
+    <input type="text" id="exa_${id}" placeholder="Detalle o proveedor" />
+    <select id="exc_${id}">
+      ${CATS_EXTRA.map(c => `<option>${c}</option>`).join('')}
+    </select>
+    <input type="number" id="exm_${id}" placeholder="0" min="0" oninput="updateTotales()" style="text-align:right" />
+    <button class="btn-del-row" onclick="rmExtra(${id})">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
   `;
-  c.appendChild(div);
+  body.appendChild(row);
 }
 
 function rmExtra(id) {
-  const el = document.getElementById('ex_' + id);
+  const el = document.getElementById('exrow_' + id);
   if (el) el.remove();
-  updateTotal();
+  updateTotales();
 }
 
-function updateTotal() {
-  let t = 0;
-  CATS.forEach(c => { t += parseFloat(document.getElementById('m_' + c.id)?.value) || 0; });
-  document.querySelectorAll('[id^="exm_"]').forEach(el => { t += parseFloat(el.value) || 0; });
-  document.getElementById('totalDisp').textContent = fmt(t);
+function updateTotales() {
+  let tFact = 0, tExtra = 0;
+  FACTS.forEach(f => { tFact += parseFloat(document.getElementById('m_' + f.id)?.value) || 0; });
+  document.querySelectorAll('[id^="exm_"]').forEach(el => { tExtra += parseFloat(el.value) || 0; });
+  document.getElementById('totFacturas').textContent = fmt(tFact);
+  document.getElementById('totExtras').textContent = fmt(tExtra);
+  document.getElementById('totGeneral').textContent = fmt(tFact + tExtra);
 }
 
-function buildMsg() {
+function onMesChange() {
+  document.getElementById('headerMes').textContent = document.getElementById('mes').value;
+}
+
+function buildTexto() {
   const mes = document.getElementById('mes').value;
-  const fecha = new Date().toLocaleDateString('es-AR');
-  let msg = `🏠 *INFORME MENSUAL — CASA FLORENCIA*\n`;
-  msg += `📅 *${mes}*   |   Enviado: ${fecha}\n`;
-  msg += `${'─'.repeat(34)}\n\n`;
+  const contador = document.getElementById('contador').value || 'Contador';
+  const fecha = new Date().toLocaleDateString('es-AR', { day:'2-digit', month:'long', year:'numeric' });
+  let txt = `INFORME MENSUAL DE GASTOS — CASA FLORENCIA\n`;
+  txt += `Período: ${mes}   |   Fecha: ${fecha}\n`;
+  txt += `Para: ${contador}\n`;
+  txt += `${'═'.repeat(44)}\n\n`;
+  txt += `COMPROBANTES Y FACTURAS\n${'─'.repeat(44)}\n`;
+  FACTS.forEach(f => {
+    const m = parseFloat(document.getElementById('m_' + f.id)?.value) || 0;
+    const st = document.getElementById('st_' + f.id)?.value || '';
+    const obs = document.getElementById('obs_' + f.id)?.value || '';
+    txt += `${f.icon} ${f.name}\n`;
+    txt += `   Monto: ${fmt(m)}   Estado: ${st}\n`;
+    if (obs.trim()) txt += `   Nota: ${obs.trim()}\n`;
+    if (archivos[f.id].length) txt += `   Adjuntos: ${archivos[f.id].join(', ')}\n`;
+    txt += '\n';
+  });
+  const extras = [];
+  document.querySelectorAll('[id^="exd_"]').forEach(el => {
+    const id = el.id.replace('exd_', '');
+    const desc = el.value.trim();
+    const det = document.getElementById('exa_' + id)?.value.trim() || '';
+    const cat = document.getElementById('exc_' + id)?.value || '';
+    const monto = parseFloat(document.getElementById('exm_' + id)?.value) || 0;
+    if (desc || monto) extras.push({ desc, det, cat, monto });
+  });
+  if (extras.length) {
+    txt += `GASTOS EXTRA DEL MES\n${'─'.repeat(44)}\n`;
+    extras.forEach(e => {
+      txt += `• ${e.desc || '—'} [${e.cat}]: ${fmt(e.monto)}\n`;
+      if (e.det) txt += `  ${e.det}\n`;
+    });
+    txt += '\n';
+  }
+  txt += `${'═'.repeat(44)}\n`;
+  txt += `TOTAL FACTURAS:     ${document.getElementById('totFacturas').textContent}\n`;
+  txt += `TOTAL EXTRAS:       ${document.getElementById('totExtras').textContent}\n`;
+  txt += `TOTAL GENERAL:      ${document.getElementById('totGeneral').textContent}\n`;
+  txt += `\nFacturas en Drive: drive.google.com/drive/folders/1_d4mTJQEcp4olv92PbgeaJLYcg9RnHRY`;
+  return txt;
+}
 
-  CATS.forEach(cat => {
-    const m = parseFloat(document.getElementById('m_' + cat.id)?.value) || 0;
-    const st = document.getElementById('st_' + cat.id)?.value || '✅ Pagado';
-    const d = document.getElementById('d_' + cat.id)?.value || '';
-    msg += `*${cat.name.toUpperCase()}*\n`;
-    msg += `  Monto: ${fmt(m)}   ${st}\n`;
-    if (d.trim()) msg += `  Detalle: ${d.trim()}\n`;
-    msg += '\n';
+function generarPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const mes = document.getElementById('mes').value;
+  const contador = document.getElementById('contador').value || 'Contador';
+  const fecha = new Date().toLocaleDateString('es-AR', { day:'2-digit', month:'long', year:'numeric' });
+  const W = 210, PAD = 18;
+  let y = 0;
+
+  // Header azul
+  doc.setFillColor(10, 36, 99);
+  doc.rect(0, 0, W, 38, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(18); doc.setFont('helvetica', 'bold');
+  doc.text('Casa Florencia', PAD, 15);
+  doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+  doc.setTextColor(180, 200, 255);
+  doc.text('Informe mensual de gastos — ' + mes, PAD, 23);
+  doc.text('Para: ' + contador + '   |   ' + fecha, PAD, 30);
+  y = 48;
+
+  // Sección facturas
+  doc.setFillColor(238, 242, 255);
+  doc.roundedRect(PAD, y, W - PAD * 2, 8, 2, 2, 'F');
+  doc.setTextColor(10, 36, 99); doc.setFontSize(9); doc.setFont('helvetica', 'bold');
+  doc.text('COMPROBANTES Y FACTURAS', PAD + 4, y + 5.5);
+  y += 14;
+
+  FACTS.forEach((f, i) => {
+    const m = parseFloat(document.getElementById('m_' + f.id)?.value) || 0;
+    const st = document.getElementById('st_' + f.id)?.value || '';
+    const obs = document.getElementById('obs_' + f.id)?.value?.trim() || '';
+    const files = archivos[f.id];
+    const rowH = obs || files.length ? 22 : 16;
+
+    if (i % 2 === 0) { doc.setFillColor(249, 249, 251); } else { doc.setFillColor(255,255,255); }
+    doc.rect(PAD, y - 3, W - PAD * 2, rowH, 'F');
+
+    doc.setTextColor(30, 30, 46); doc.setFontSize(10); doc.setFont('helvetica', 'bold');
+    doc.text(f.name, PAD + 3, y + 4);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+    doc.setTextColor(80, 80, 100);
+    doc.text(fmt(m), 120, y + 4);
+    doc.text(st.replace(/[^\w\s]/gi, '').trim(), 150, y + 4);
+    if (obs) { doc.setTextColor(120,120,140); doc.setFontSize(8); doc.text('Nota: ' + obs, PAD + 3, y + 10); }
+    if (files.length) { doc.setTextColor(26,127,75); doc.setFontSize(8); doc.text('Adjuntos: ' + files.join(', '), PAD + 3, obs ? y + 16 : y + 10); }
+    y += rowH;
+  });
+  y += 8;
+
+  // Extras
+  const extras = [];
+  document.querySelectorAll('[id^="exd_"]').forEach(el => {
+    const id = el.id.replace('exd_', '');
+    const desc = el.value.trim();
+    const det = document.getElementById('exa_' + id)?.value.trim() || '';
+    const cat = document.getElementById('exc_' + id)?.value || '';
+    const monto = parseFloat(document.getElementById('exm_' + id)?.value) || 0;
+    if (desc || monto) extras.push({ desc, det, cat, monto });
   });
 
+  if (extras.length) {
+    doc.setFillColor(238, 242, 255);
+    doc.roundedRect(PAD, y, W - PAD * 2, 8, 2, 2, 'F');
+    doc.setTextColor(10, 36, 99); doc.setFontSize(9); doc.setFont('helvetica', 'bold');
+    doc.text('GASTOS EXTRA DEL MES', PAD + 4, y + 5.5);
+    y += 14;
+
+    extras.forEach((e, i) => {
+      if (i % 2 === 0) { doc.setFillColor(249, 249, 251); } else { doc.setFillColor(255,255,255); }
+      doc.rect(PAD, y - 3, W - PAD * 2, e.det ? 20 : 14, 'F');
+      doc.setTextColor(30,30,46); doc.setFontSize(10); doc.setFont('helvetica', 'bold');
+      doc.text(e.desc || '—', PAD + 3, y + 4);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+      doc.setTextColor(80,80,100);
+      doc.text('[' + e.cat + ']', 110, y + 4);
+      doc.text(fmt(e.monto), 160, y + 4);
+      if (e.det) { doc.setTextColor(120,120,140); doc.setFontSize(8); doc.text(e.det, PAD + 3, y + 10); }
+      y += e.det ? 20 : 14;
+    });
+    y += 6;
+  }
+
+  // Totales
+  doc.setFillColor(10, 36, 99);
+  doc.roundedRect(PAD, y, W - PAD * 2, 32, 3, 3, 'F');
+  doc.setTextColor(180, 200, 255); doc.setFontSize(8); doc.setFont('helvetica', 'normal');
+  doc.text('FACTURAS', PAD + 8, y + 10);
+  doc.text('EXTRAS', 100, y + 10);
+  doc.text('TOTAL GENERAL', 148, y + 10);
+  doc.setTextColor(255,255,255); doc.setFontSize(13); doc.setFont('helvetica', 'bold');
+  doc.text(document.getElementById('totFacturas').textContent, PAD + 4, y + 23);
+  doc.text(document.getElementById('totExtras').textContent, 96, y + 23);
+  doc.text(document.getElementById('totGeneral').textContent, 144, y + 23);
+  y += 40;
+
+  // Pie
+  doc.setTextColor(160,160,180); doc.setFontSize(8); doc.setFont('helvetica', 'normal');
+  doc.text('Facturas disponibles en Drive: drive.google.com/drive/folders/1_d4mTJQEcp4olv92PbgeaJLYcg9RnHRY', PAD, y);
+
+  doc.save(`Informe_${mes.replace(' ', '_')}_CasaFlorencia.pdf`);
+}
+
+function enviarWA() {
+  const num = document.getElementById('waNum').value.replace(/[\s\-\(\)]/g, '').replace('+', '');
+  if (!num) { alert('Ingresá el número de WhatsApp del contador con código de país.\nEj: +5491112345678'); return; }
+  const mes = document.getElementById('mes').value;
+  const fecha = new Date().toLocaleDateString('es-AR');
+  let msg = `🏠 *INFORME MENSUAL — CASA FLORENCIA*\n📅 *${mes}*  |  ${fecha}\n${'─'.repeat(30)}\n\n`;
+  FACTS.forEach(f => {
+    const m = parseFloat(document.getElementById('m_' + f.id)?.value) || 0;
+    const st = document.getElementById('st_' + f.id)?.value || '';
+    const obs = document.getElementById('obs_' + f.id)?.value?.trim() || '';
+    msg += `${f.icon} *${f.name}*: ${fmt(m)}  ${st}\n`;
+    if (obs) msg += `   _${obs}_\n`;
+    if (archivos[f.id].length) msg += `   📎 ${archivos[f.id].join(', ')}\n`;
+  });
   const extras = [];
   document.querySelectorAll('[id^="exd_"]').forEach(el => {
     const id = el.id.replace('exd_', '');
     const desc = el.value.trim();
     const monto = parseFloat(document.getElementById('exm_' + id)?.value) || 0;
-    const acl = document.getElementById('exa_' + id)?.value.trim() || '';
-    if (desc || monto) extras.push({ desc, monto, acl });
+    if (desc || monto) extras.push({ desc, monto });
   });
-
   if (extras.length) {
-    msg += `*GASTOS EXTRA*\n`;
-    extras.forEach(e => {
-      msg += `  • ${e.desc || '—'}: ${fmt(e.monto)}\n`;
-      if (e.acl) msg += `    ${e.acl}\n`;
-    });
-    msg += '\n';
+    msg += `\n📋 *Gastos extra:*\n`;
+    extras.forEach(e => { msg += `  • ${e.desc}: ${fmt(e.monto)}\n`; });
   }
-
-  msg += `${'─'.repeat(34)}\n`;
-  msg += `💰 *TOTAL DEL MES: ${document.getElementById('totalDisp').textContent}*\n`;
-  msg += `\n_Adjuntá las facturas desde la carpeta de Drive_\n`;
-  msg += `🗂 drive.google.com/drive/folders/1_d4mTJQEcp4olv92PbgeaJLYcg9RnHRY`;
-  return msg;
+  msg += `\n${'─'.repeat(30)}\n💰 *TOTAL: ${document.getElementById('totGeneral').textContent}*\n\n🗂 _Facturas en Drive:_ drive.google.com/drive/folders/1_d4mTJQEcp4olv92PbgeaJLYcg9RnHRY`;
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
-function sendWA() {
-  const num = document.getElementById('waNum').value.replace(/[\s\-\(\)]/g, '');
-  if (!num) {
-    alert('Primero ingresá el número de WhatsApp del contador (con código de país, ej: +5491112345678)');
-    return false;
-  }
-  const msg = buildMsg();
-  const url = 'https://wa.me/' + num.replace('+', '') + '?text=' + encodeURIComponent(msg);
-  window.open(url, '_blank');
-  return false;
-}
-
-function verPreview() {
-  const p = document.getElementById('preview');
-  p.textContent = buildMsg();
-  p.style.display = p.style.display === 'none' ? 'block' : 'none';
-}
-
-function copiar() {
-  const txt = buildMsg();
-  navigator.clipboard.writeText(txt).then(() => {
-    const btn = document.querySelector('.two-btns .btn-sec:last-child');
+function copiarTexto() {
+  navigator.clipboard.writeText(buildTexto()).then(() => {
+    const btn = document.querySelector('.btn-sec');
     const orig = btn.innerHTML;
-    btn.innerHTML = '✓ ¡Copiado!';
+    btn.innerHTML = '✓ Copiado!';
     setTimeout(() => btn.innerHTML = orig, 2000);
   });
 }
 
-buildCats();
+buildFacturas();
+addExtra();
 </script>
 </body>
 </html>
